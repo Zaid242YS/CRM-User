@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>User Manual — Creed-to-Commerce™ CRM</title>
+<style>
+  :root{
+    --green:#0b3d2e;--green2:#145c45;--green3:#1d7a5c;--gold:#d4af37;--gold2:#b8932b;
+    --bg:#f3f6f4;--card:#fff;--text:#15302a;--muted:#647a72;--danger:#b42318;
+    --line:#dde7e1;--soft:#eef5f1;--shadow:0 2px 10px rgba(11,61,46,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+
+  /* ── Header ── */
+  header{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:18px 26px;border-bottom:4px solid var(--gold)}
+  .bismillah{font-family:"Traditional Arabic","Amiri","Scheherazade New",serif;font-size:26px;color:var(--gold);text-align:center;direction:rtl;margin:0 0 8px}
+  header h1{margin:0;font-size:24px}
+  .sub{color:#dceee6;font-size:13.5px;margin:4px 0 0;max-width:780px}
+  .sig{color:var(--gold);font-size:12px;font-weight:bold;margin-top:5px}
+
+  /* ── Two-column layout ── */
+  .wrap{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 110px)}
+  aside{background:#082f23;padding:18px 13px;position:sticky;top:0;height:100vh;overflow:auto}
+  aside .brand{color:var(--gold);font-weight:bold;font-size:13px;margin:0 0 10px}
+  aside a{display:block;color:#eaf3ef;text-decoration:none;padding:7px 10px;border-radius:8px;font-size:13px;margin:2px 0;border:1px solid transparent;transition:.15s}
+  aside a:hover{background:rgba(255,255,255,.12);border-color:var(--gold)}
+  aside .gl{color:#9fc1b4;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;margin:16px 0 4px;padding-left:10px}
+  main{padding:28px 36px;max-width:920px}
+
+  /* ── Typography ── */
+  section{margin-bottom:40px;scroll-margin-top:20px}
+  h2{color:var(--green);font-size:22px;border-bottom:3px solid var(--gold);padding-bottom:7px;margin:0 0 14px}
+  h3{color:var(--green2);font-size:16.5px;margin:22px 0 8px}
+  h4{color:var(--gold2);font-size:14px;margin:16px 0 6px;text-transform:uppercase;letter-spacing:.4px}
+  p,li{margin:6px 0}
+  ol,ul{padding-left:22px}
+
+  /* ── Reusable blocks ── */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+  .tip{background:#fff8df;border:1px solid #f0d889;color:#5b4a12;padding:13px 16px;border-radius:11px;margin:14px 0;font-size:14px}
+  .tip b{color:#3f3208}
+  .key{background:var(--soft);border-left:4px solid var(--gold);padding:13px 16px;border-radius:0 9px 9px 0;margin:14px 0;font-size:14px}
+  .warn{background:#fef2f1;border:1px solid #f5c6c2;color:#701b14;padding:12px 14px;border-radius:11px;margin:14px 0;font-size:14px}
+  code{background:var(--soft);padding:2px 6px;border-radius:5px;font-size:13px;color:var(--green2);font-weight:bold}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:11px;overflow:hidden;margin:14px 0;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--green);font-size:12.5px;text-transform:uppercase;letter-spacing:.3px}
+
+  /* ── Button demos ── */
+  .bd{display:inline-block;border-radius:7px;padding:3px 10px;font-size:12px;font-weight:bold;vertical-align:middle}
+  .bd.g{background:var(--green);color:#fff}
+  .bd.s{background:var(--soft);color:var(--green);border:1px solid var(--line)}
+  .bd.d{background:var(--danger);color:#fff}
+  .bd.gl{background:var(--gold);color:#2a2208}
+  .bd.arr{background:var(--soft);color:var(--green);border:1px solid var(--line);padding:2px 7px;font-size:14px}
+
+  /* ── Journey flow strip ── */
+  .flow{display:flex;align-items:stretch;gap:0;margin:18px 0;flex-wrap:wrap}
+  .stg{flex:1;min-width:120px;background:#fff;border:1px solid var(--line);padding:12px 10px;text-align:center;position:relative}
+  .stg:first-child{border-radius:11px 0 0 11px}
+  .stg:last-child{border-radius:0 11px 11px 0}
+  .stg b{display:block;color:var(--green);font-size:14px}
+  .stg em{font-style:normal;display:block;font-size:11px;color:var(--muted);margin:2px 0 0}
+  .stg .act{font-size:11px;background:var(--soft);border-radius:6px;padding:5px 7px;margin:8px 0 0;color:#234940;text-align:left;line-height:1.45}
+  .stg .fu{font-size:10.5px;color:var(--gold2);margin-top:5px;font-weight:bold}
+  .stg+.stg::before{content:"→";position:absolute;left:-8px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:bold;font-size:16px;z-index:1}
+
+  /* ── Numbered steps ── */
+  .steps{counter-reset:step}
+  .steps li{counter-increment:step;list-style:none;position:relative;padding-left:36px;margin:12px 0}
+  .steps li::before{content:counter(step);position:absolute;left:0;top:0;width:26px;height:26px;background:var(--green);color:#fff;border-radius:50%;text-align:center;line-height:26px;font-size:13px;font-weight:bold}
+
+  /* ── Colour dots ── */
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:5px}
+  .dot.red{background:var(--danger)} .dot.gold{background:var(--gold)} .dot.grn{background:var(--green3)}
+
+  /* ── Screenshot-like diagram ── */
+  .screen{background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0;font-size:13px}
+  .screen-bar{background:var(--green);color:#fff;padding:8px 12px;font-size:12px;font-weight:bold;display:flex;align-items:center;gap:8px}
+  .screen-bar .cir{width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:.6}
+  .screen-body{padding:14px;display:flex;gap:10px;flex-wrap:wrap}
+  .scol{flex:1;min-width:100px;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:8px;text-align:center;font-size:11.5px}
+  .scol b{display:block;font-size:12px;color:var(--green);margin-bottom:4px}
+  .scard{background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:7px;padding:6px 8px;margin:5px 0;text-align:left;font-size:11px}
+  .scard .nm{font-weight:bold;color:var(--text)}
+  .scard .sa{color:var(--green3);font-size:10px;margin-top:2px}
+
+  .footer{font-size:12px;color:var(--muted);text-align:center;padding:20px;border-top:1px solid var(--line)}
+
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}aside{position:static;height:auto}main{padding:20px}.flow{flex-direction:column}.stg+.stg::before{display:none}}
+  @media print{aside{display:none}.wrap{display:block}main{max-width:100%}header{background:none;color:#000;border-bottom:2px solid #000}.bismillah{color:#000}.sub,.sig{color:#444}.card,.screen{box-shadow:none}section{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1>Creed-to-Commerce™ CRM — User Manual</h1>
+  <p class="sub">A flow-driven relationship &amp; revenue system that walks every contact through the Creed-to-Commerce™ client journey — and tells you the next right action at each stage.</p>
+  <div class="sig">The Balanced Middle Path Academy, LLC · Professor Zaid Adib Ansari</div>
+</header>
+
+<div class="wrap">
+<aside>
+  <div class="brand">Manual Contents</div>
+  <a href="#philosophy">Why a Flow, Not a Filing Cabinet</a>
+  <a href="#quickstart">Quick Start (5 min)</a>
+  <a href="#journey-deep">The Six Stages — Deep Dive</a>
+  <a href="#daily">Your Daily Routine</a>
+  <div class="gl">Tab-by-Tab Reference</div>
+  <a href="#ref-dashboard">Dashboard</a>
+  <a href="#ref-journey">Client Journey Flow</a>
+  <a href="#ref-contacts">Contacts &amp; Prospects</a>
+  <a href="#ref-followups">Follow-up Flow</a>
+  <a href="#ref-products">Digital Products</a>
+  <a href="#ref-apps">App Portfolio</a>
+  <a href="#ref-students">Students &amp; Courses</a>
+  <a href="#ref-projects">Projects &amp; Tasks</a>
+  <a href="#ref-finance">Revenue &amp; Expenses</a>
+  <a href="#ref-compliance">Shariah Compliance</a>
+  <a href="#ref-reports">Reports / Export</a>
+  <div class="gl">Safety &amp; Setup</div>
+  <a href="#data">Where Your Data Lives</a>
+  <a href="#backup">Backups &amp; Moving Devices</a>
+  <a href="#deploy">Deploying to Vercel</a>
+  <a href="#faq">FAQ &amp; Troubleshooting</a>
+</aside>
+
+<main>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="philosophy">
+  <h2>Why a Flow, Not a Filing Cabinet</h2>
+  <p>Most CRM tools give you a place to store names and numbers. This one is different. It is built around a <b>single idea</b>: every person you serve travels through a journey, and at each point along that journey there is one clear thing you should do next.</p>
+  <p>The Creed-to-Commerce™ CRM does three things automatically every time you move a contact forward:</p>
+  <div class="card">
+    <p><b>1&nbsp; It sets the next right action</b> — the specific step you should take for someone at this stage.</p>
+    <p><b>2&nbsp; It writes a ready-to-send message</b> — in your voice, with Islamic greetings and your BMPA signature.</p>
+    <p><b>3&nbsp; It schedules the follow-up date</b> — so you never have to remember when to reach out.</p>
+  </div>
+  <p>Your only job is to add people, move them right, and do what the app tells you to do next. Consistency is the engine; the CRM is the map.</p>
+  <div class="tip"><b>Coach reminder:</b> <em>"The most beloved deeds to Allah are the most consistent, even if small."</em> (al-Bukhārī &amp; Muslim). Ten minutes a day in this CRM outperforms sporadic bursts of activity.</div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="quickstart">
+  <h2>Quick Start (about 5 minutes)</h2>
+  <p>If you learn only one thing today, learn this loop. It is the entire system.</p>
+
+  <div class="card">
+    <ol class="steps">
+      <li>Open the CRM (<code>index.html</code> or your Vercel link).</li>
+      <li>Click <span class="bd s">Contacts &amp; Prospects</span> in the left menu.</li>
+      <li>Type a <b>Name</b>, pick a <b>Journey stage</b>, and click <span class="bd g">Save contact</span>.</li>
+      <li>Click <span class="bd s">Client Journey Flow</span>. Your new contact appears as a card in its stage column.</li>
+      <li>Press the <span class="bd arr">▶</span> arrow on the card to advance them one stage. The app instantly rewrites their next action and schedules a follow-up date.</li>
+      <li>Press <span class="bd g">Action</span> on the card. A window opens with a copy-ready message. Press <span class="bd g">Copy message</span>, paste it into WhatsApp or email, send.</li>
+      <li>Press <span class="bd s">Mark followed up</span> to push the follow-up forward.</li>
+    </ol>
+  </div>
+
+  <div class="key"><b>That's the whole loop.</b> Add → move right → follow up → repeat. Everything else in the CRM supports this single motion.</div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="journey-deep">
+  <h2>The Six Stages — Deep Dive</h2>
+  <p>Every contact enters on the left at <b>Creed</b> and flows right toward <b>Continuity</b>. Here is exactly what each stage means, what the app tells you to do, and when it schedules the next touch.</p>
+
+  <div class="flow">
+    <div class="stg"><b>Creed</b><em>Trust &amp; Alignment</em>
+      <div class="act">Lead with value, not the offer. Share a beneficial post, ayah, or insight so they see your sincerity first.</div>
+      <div class="fu">Follow-up in 3 days</div>
+    </div>
+    <div class="stg"><b>Connect</b><em>Capture &amp; Engage</em>
+      <div class="act">Capture their contact and one real need. Add them to your newsletter and confirm their biggest challenge.</div>
+      <div class="fu">Follow-up in 4 days</div>
+    </div>
+    <div class="stg"><b>Consult</b><em>Discern &amp; Diagnose</em>
+      <div class="act">Run a discovery conversation. Confirm fit and alignment before proposing anything.</div>
+      <div class="fu">Follow-up in 2 days</div>
+    </div>
+    <div class="stg"><b>Convert</b><em>Offer &amp; Close</em>
+      <div class="act">Make a clear, gharar-free offer with transparent terms and price. Send the proposal and one follow-up.</div>
+      <div class="fu">Follow-up in 2 days</div>
+    </div>
+    <div class="stg"><b>Commerce</b><em>Deliver Excellently</em>
+      <div class="act">Deliver with ihsan. Confirm payment, deliver on time, exceed the promise.</div>
+      <div class="fu">Follow-up in 7 days</div>
+    </div>
+    <div class="stg"><b>Continuity</b><em>Retain &amp; Refer</em>
+      <div class="act">Nurture the relationship long-term. Check in, ask for a testimonial, and invite a referral.</div>
+      <div class="fu">Follow-up in 30 days</div>
+    </div>
+  </div>
+
+  <h3>What happens automatically when you move someone</h3>
+  <table>
+    <tr><th style="width:32%">You do this</th><th>The CRM does this</th></tr>
+    <tr><td>Press <span class="bd arr">▶</span> on a card</td><td>Moves the contact one stage right, rewrites the next action, resets the follow-up date, and logs the move in the contact's history.</td></tr>
+    <tr><td>Press <span class="bd arr">◀</span> on a card</td><td>Moves the contact one stage left (same auto-updates). Useful if a deal cools or you need to re-qualify.</td></tr>
+    <tr><td>Contact reaches <b>Commerce</b></td><td>Their type is automatically changed to <b>Client</b>. You don't need to update it manually.</td></tr>
+    <tr><td>Press <span class="bd g">Action</span></td><td>Opens a window with the recommended step, a copy-ready message in your voice, a button to copy it, and the full history of every move and follow-up for this person.</td></tr>
+    <tr><td>Press <span class="bd s">Mark followed up</span></td><td>Pushes the follow-up date forward by the number of days defined for their current stage.</td></tr>
+  </table>
+
+  <h3>What the Action window looks like</h3>
+  <div class="screen">
+    <div class="screen-bar"><span class="cir"></span><span class="cir"></span><span class="cir"></span> Ahmad — Consult (Discern &amp; Diagnose)</div>
+    <div style="padding:14px;font-size:13px">
+      <p style="margin:0 0 6px"><b>Next best action:</b> Run a discovery conversation. Confirm fit and alignment before proposing anything.</p>
+      <p style="margin:0 0 4px"><b>Copy-ready message:</b></p>
+      <div style="background:#fff8df;border:1px dashed #f0d889;border-radius:8px;padding:10px;font-size:12.5px;white-space:pre-line;margin:0 0 10px;color:#5b4a12">Assalamu alaikum Ahmad,
+
+Let's set a short call so I understand your situation properly and we check that working together is the right fit, bi'idhnillah. Which day suits you this week?
+
+— Professor Ansari, BMPA</div>
+      <span class="bd g">Copy message</span>&nbsp;&nbsp;<span class="bd s">Mark followed up</span>
+      <p style="margin:10px 0 0;font-size:11px;color:#647a72">History: 2026-06-14 · Entered Creed &nbsp;|&nbsp; 2026-06-17 · Moved to Connect &nbsp;|&nbsp; 2026-06-20 · Moved to Consult</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="daily">
+  <h2>Your Daily Routine (10 minutes)</h2>
+  <p>Work the CRM in this order each morning. It's four steps.</p>
+
+  <div class="card">
+    <ol class="steps">
+      <li><b>Open Follow-up Flow.</b> Clear everything that is overdue (<span class="dot red"></span>red) and due soon (<span class="dot gold"></span>gold). Press <span class="bd g">Action</span>, copy the message, send it, then press <span class="bd s">Done</span>.</li>
+      <li><b>Open Client Journey Flow.</b> Advance at least two contacts one stage forward using <span class="bd arr">▶</span>.</li>
+      <li><b>Log any money.</b> Open Revenue &amp; Expenses and record income or expenses from yesterday.</li>
+      <li><b>Glance at the Dashboard.</b> Check the funnel and your revenue goal to stay aware of the big picture.</li>
+    </ol>
+  </div>
+  <div class="tip"><b>The barakah is in the follow-up.</b> Clearing this list daily is the single highest-return habit you can build in this system.</div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="ref-dashboard">
+  <h2>Tab: Dashboard</h2>
+  <p>Your bird's-eye view. No data is entered here — it pulls numbers from every other tab.</p>
+  <h3>What you see</h3>
+  <table>
+    <tr><th style="width:34%">Element</th><th>What it shows</th></tr>
+    <tr><td>Contacts in journey</td><td>Total contacts you've added.</td></tr>
+    <tr><td>Active (not yet client)</td><td>Contacts in Creed through Convert — people who haven't reached Commerce yet.</td></tr>
+    <tr><td>Recorded revenue</td><td>Finance revenue entries <em>plus</em> product revenue (price × units) combined.</td></tr>
+    <tr><td>Follow-ups due</td><td>Contacts whose follow-up date is today or earlier.</td></tr>
+    <tr><td>Creed-to-Commerce™ Funnel</td><td>How many contacts sit in each of the six stages.</td></tr>
+    <tr><td>Monthly Revenue Goal</td><td>A progress bar toward a dollar goal you set. Type a number and the bar fills as revenue is recorded.</td></tr>
+  </table>
+  <p>Use <span class="bd s">Print / Save PDF</span> to snapshot this view for your records.</p>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="ref-journey">
+  <h2>Tab: Client Journey Flow</h2>
+  <p>The heart of the CRM — a six-column board where each column is one stage of the Creed-to-Commerce™ journey.</p>
+
+  <div class="screen">
+    <div class="screen-bar"><span class="cir"></span><span class="cir"></span><span class="cir"></span> Client Journey Flow</div>
+    <div class="screen-body">
+      <div class="scol"><b>Creed</b><span style="background:var(--green);color:#fff;border-radius:99px;padding:0 6px;font-size:10px">2</span>
+        <div class="scard"><div class="nm">Fatimah K.</div><div class="sa">Share a beneficial post…</div></div>
+        <div class="scard"><div class="nm">Bilal R.</div><div class="sa">Lead with value…</div></div>
+      </div>
+      <div class="scol"><b>Connect</b><span style="background:var(--green);color:#fff;border-radius:99px;padding:0 6px;font-size:10px">1</span>
+        <div class="scard"><div class="nm">Amina T.</div><div class="sa">Capture their need…</div></div>
+      </div>
+      <div class="scol"><b>Consult</b><span style="background:var(--green);color:#fff;border-radius:99px;padding:0 6px;font-size:10px">1</span>
+        <div class="scard"><div class="nm">Ahmad S.</div><div class="sa">Run a discovery call…</div></div>
+      </div>
+      <div class="scol"><b>Convert</b><span style="background:var(--green);color:#fff;border-radius:99px;padding:0 6px;font-size:10px">0</span></div>
+      <div class="scol"><b>Commerce</b><span style="background:var(--green);color:#fff;border-radius:99px;padding:0 6px;font-size:10px">1</span>
+        <div class="scard"><div class="nm">Khalid M.</div><div class="sa">Confirm payment…</div></div>
+      </div>
+      <div class="scol"><b>Continuity</b><span style="background:var(--green);color:#fff;border-radius:99px;padding:0 6px;font-size:10px">0</span></div>
+    </div>
+  </div>
+
+  <h3>Card controls</h3>
+  <table>
+    <tr><th>Button</th><th>What it does</th></tr>
+    <tr><td><span class="bd arr">◀</span></td><td>Move one stage left (back).</td></tr>
+    <tr><td><span class="bd g">Action</span></td><td>Open the message template &amp; next action window.</td></tr>
+    <tr><td><span class="bd arr">▶</span></td><td>Move one stage right (forward).</td></tr>
+  </table>
+  <p>Each card shows the contact's name, type, estimated value, their coded next action, and the follow-up date (colour-coded by urgency).</p>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="ref-contacts">
+  <h2>Tab: Contacts &amp; Prospects</h2>
+  <p>Your master relationship list. Every person added here automatically appears on the journey board.</p>
+
+  <h3>Adding a contact</h3>
+  <div class="card">
+    <ol class="steps">
+      <li>Fill in at least a <b>Name</b> (the only required field).</li>
+      <li>Choose a <b>Type</b> (Prospect, Student, Client, Affiliate, Investor, Partner, App Buyer, Newsletter Subscriber).</li>
+      <li>Choose a <b>Journey stage</b>. If unsure, leave it on Creed — you can always advance later.</li>
+      <li>Optionally set an <b>Estimated value</b>, <b>Lead source</b>, <b>Follow-up date</b>, <b>Tags</b>, and <b>Notes</b>.</li>
+      <li>Click <span class="bd g">Save contact</span>.</li>
+    </ol>
+  </div>
+  <div class="key">If you leave the follow-up date blank, the CRM sets it automatically based on the stage (3 days for Creed, 4 for Connect, etc.).</div>
+
+  <h3>Searching and filtering</h3>
+  <p>The search box matches any word across all fields. The two dropdown filters narrow by <b>type</b> or <b>stage</b>. They stack — you can search "real estate" while filtering to "Consult" to see only real-estate contacts currently in discovery.</p>
+  <p><span class="bd s">Copy table</span> copies the visible table to your clipboard so you can paste it into a spreadsheet or document.</p>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="ref-followups">
+  <h2>Tab: Follow-up Flow</h2>
+  <p>Your daily action list. It shows every contact that has a follow-up date, sorted from most urgent at the top.</p>
+
+  <h3>Colour guide</h3>
+  <table>
+    <tr><th style="width:30%">Colour</th><th>Meaning</th></tr>
+    <tr><td><span class="dot red"></span> Red</td><td>Overdue — the follow-up date has passed. Handle these first.</td></tr>
+    <tr><td><span class="dot gold"></span> Gold</td><td>Due within two days. Handle these next.</td></tr>
+    <tr><td><span class="dot grn"></span> Green</td><td>Scheduled but not yet due. You're ahead on these.</td></tr>
+  </table>
+
+  <h3>Working the list</h3>
+  <p>For each person: press <span class="bd g">Action</span> → copy the message → send → press <span class="bd s">Done</span>. Done reschedules the next follow-up automatically based on their current stage.</p>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="ref-products">
+  <h2>Tab: Digital Products</h2>
+  <p>Track your eBooks, HTML apps, courses, bundles, manuals, and spreadsheets.</p>
+  <p>Enter the <b>price</b> and <b>units sold</b>. The CRM calculates <b>revenue</b> (price × units) and adds it to your dashboard totals and finance summaries automatically. Record the <b>platform</b> (Payhip, Vercel, Gumroad, Website) and notes for offers, audience, or planned improvements.</p>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="ref-apps">
+  <h2>Tab: App Portfolio</h2>
+  <p>Track every single-file HTML app from <code>Idea</code> → <code>Prompt Drafted</code> → <code>Building</code> → <code>Deployed</code> → <code>Needs Fix</code> → <code>For Sale</code>.</p>
+  <p>Record the <b>Vercel URL</b> and <b>GitHub repo</b>. They appear as clickable "Open" links in the table so you can reach any app in one click. Add a price if the app is for sale, and use the features field for bug notes or the next planned upgrade.</p>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="ref-students">
+  <h2>Tab: Students &amp; Courses</h2>
+  <p>Track learners through five stages: <code>Inquiry</code> → <code>Enrolled</code> → <code>Active</code> → <code>Completed</code> → <code>Needs Follow-up</code>. Record the course or program name, the amount paid, and the certificate status. Use the notes field for coaching needs or learning observations.</p>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="ref-projects">
+  <h2>Tab: Projects &amp; Tasks</h2>
+  <p>Your operational to-do engine. Each task carries a <b>priority</b> (High / Medium / Low), a <b>status</b> (Open / In Progress / Waiting / Done), a <b>due date</b>, a <b>category</b> (App, Book, Marketing, Client), and notes for the next concrete action.</p>
+  <div class="tip"><b>Tip:</b> Keep every task's notes field focused on one sentence: "The next physical action I need to take." This eliminates ambiguity when you review the list.</div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="ref-finance">
+  <h2>Tab: Revenue &amp; Expenses</h2>
+  <p>Log every money event. Each entry requires a <b>date</b> and <b>amount</b>. Choose <code>Revenue</code> or <code>Expense</code>, name the source or vendor, and set a Shariah status.</p>
+
+  <h3>Shariah status options</h3>
+  <table>
+    <tr><th>Status</th><th>When to use</th></tr>
+    <tr><td>Halal / Permissible</td><td>You are confident this income or expense is Islamically permissible.</td></tr>
+    <tr><td>Needs Review</td><td>You're unsure — the item will appear in the dashboard's "Needs Shariah review" count until you resolve it.</td></tr>
+    <tr><td>Not Permissible</td><td>After review, you've determined this violates Shariah principles.</td></tr>
+  </table>
+
+  <h3>Summary cards</h3>
+  <p>Four cards at the top show <b>Revenue</b>, <b>Expenses</b>, <b>Profit</b> (revenue minus expenses), and items flagged as <b>Needs Shariah review</b> (combining Finance entries and Compliance reviews).</p>
+  <div class="key">Product revenue (price × units from the Digital Products tab) is automatically added to the revenue total. You don't need to double-enter it.</div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="ref-compliance">
+  <h2>Tab: Shariah Compliance</h2>
+  <p>Screen any business activity <b>before it launches</b>: offers, partnerships, products, adverts, or contracts.</p>
+  <p>For each review, record the activity, set a status (<code>Compliant</code>, <code>Needs Scholar Review</code>, <code>Revise Terms</code>, or <code>Reject</code>), choose the area of concern, and document the evidence, concern, or correction needed.</p>
+
+  <h3>Ahlus Sunnah reference table</h3>
+  <p>The tab includes a built-in reference table covering five core areas with scholarly anchors:</p>
+  <table>
+    <tr><th>Area</th><th>Scholarly anchor</th></tr>
+    <tr><td>Riba avoidance</td><td>Qur'ān 2:275 · Ibn Taymiyyah &amp; Ibn al-Qayyim on the harms of riba</td></tr>
+    <tr><td>Gharar / uncertainty</td><td>Hadith (Muslim) · Ibn al-Qayyim on excessive uncertainty in contracts</td></tr>
+    <tr><td>Halal product</td><td>"Allah is Pure and accepts only what is pure" (Muslim) · Ibn Bāz &amp; Ibn ʿUthaymīn</td></tr>
+    <tr><td>Truthful dealing</td><td>"Whoever deceives is not of us" (Muslim) · al-Albānī authentications</td></tr>
+    <tr><td>Zakat &amp; charity</td><td>Qur'ān 9:103 · Ibn ʿUthaymīn &amp; Ibn Bāz rulings</td></tr>
+  </table>
+  <div class="warn"><b>Important:</b> This table is a working aid, not a fatwa. For binding rulings, confirm with a qualified scholar of the Ahlus Sunnah wal Jamā'ah.</div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="ref-reports">
+  <h2>Tab: Reports / Export</h2>
+  <p>Your backup and reporting centre.</p>
+  <table>
+    <tr><th>Button</th><th>What it does</th></tr>
+    <tr><td><span class="bd g">Export full backup (JSON)</span></td><td>Downloads a single file containing <b>all</b> your CRM data.</td></tr>
+    <tr><td><span class="bd s">Contacts CSV</span></td><td>Exports your contacts as a CSV file for Excel or Google Sheets.</td></tr>
+    <tr><td><span class="bd s">Finance CSV</span></td><td>Exports all revenue/expense entries as CSV.</td></tr>
+    <tr><td><span class="bd s">Products CSV</span></td><td>Exports your product catalogue as CSV.</td></tr>
+    <tr><td><span class="bd s">Print / Save PDF</span></td><td>Opens the browser print dialog. Choose "Save as PDF" for a clean snapshot.</td></tr>
+    <tr><td><span class="bd d">Reset all data</span></td><td>Permanently deletes everything. Export a backup first.</td></tr>
+    <tr><td>Import backup (JSON)</td><td>Restores a previous backup file into the CRM.</td></tr>
+  </table>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="data">
+  <h2>Where Your Data Lives</h2>
+  <div class="key">Everything is stored privately inside <b>this browser, on this device</b>, using a technology called localStorage. Nothing is sent to a server. No one else can see it.</div>
+  <p>This means your data <b>will not</b> be there if you:</p>
+  <ul>
+    <li>open the CRM in a different browser (e.g. Chrome vs Safari),</li>
+    <li>open it on a different computer or phone,</li>
+    <li>clear your browser's stored data or cookies, or</li>
+    <li>use a private/incognito window.</li>
+  </ul>
+  <p>The solution is simple: <b>export a backup regularly</b> (see below).</p>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="backup">
+  <h2>Backups &amp; Moving Devices</h2>
+  <h3>Exporting a backup</h3>
+  <div class="card">
+    <ol class="steps">
+      <li>Open <span class="bd s">Reports / Export</span>.</li>
+      <li>Click <span class="bd g">Export full backup (JSON)</span>.</li>
+      <li>A file named <code>c2c-crm-backup.json</code> downloads to your device. Store it somewhere safe.</li>
+    </ol>
+  </div>
+
+  <h3>Restoring on a new device</h3>
+  <div class="card">
+    <ol class="steps">
+      <li>Transfer the backup file to the new device (email it to yourself, AirDrop, USB, or cloud drive).</li>
+      <li>Open the CRM on the new device.</li>
+      <li>Go to <span class="bd s">Reports / Export</span> → under <b>Import backup (JSON)</b>, choose the file.</li>
+      <li>The CRM loads all your data. Done.</li>
+    </ol>
+  </div>
+
+  <div class="tip"><b>Build this habit:</b> export a backup every Friday after Jumu'ah. It takes five seconds and protects months of relationship work.</div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="deploy">
+  <h2>Deploying to Vercel</h2>
+  <p>To access the CRM from any device via a web link, deploy it using your standard workflow:</p>
+  <div class="card">
+    <ol class="steps">
+      <li>Save the CRM file as <code>index.html</code>.</li>
+      <li>Create a new GitHub repository and upload <code>index.html</code>.</li>
+      <li>Open Vercel → <b>Import</b> the GitHub repository → <b>Deploy</b>.</li>
+      <li>For future changes: push to GitHub and Vercel auto-deploys.</li>
+    </ol>
+  </div>
+  <div class="key">Even when deployed online, the data still lives in whichever browser you use to open the link. The link gives you access from anywhere; the <b>backup file</b> is what carries your data between browsers and devices.</div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════ -->
+<section id="faq">
+  <h2>FAQ &amp; Troubleshooting</h2>
+
+  <h3>My contacts disappeared.</h3>
+  <p>Almost always one of three things: you opened the app in a different browser, your browser data was cleared, or you were in private/incognito mode. Restore from your most recent backup via Reports → Import.</p>
+
+  <h3>Is my data private?</h3>
+  <p>Yes. Everything stays inside your browser's localStorage. Nothing is uploaded, transmitted, or shared with any server.</p>
+
+  <h3>Can I change the message templates or stage definitions?</h3>
+  <p>These are built into the CRM's code (the <code>STAGES</code> array in the script). To customize them, describe the changes you want and request an updated file from Claude — no editing on your part.</p>
+
+  <h3>Can I add a follow-up date myself?</h3>
+  <p>Yes. When adding a contact, set the date in the follow-up field. If you leave it blank, the CRM sets one automatically based on the stage's default interval.</p>
+
+  <h3>How is revenue calculated?</h3>
+  <p>Two sources are combined: entries you log as "Revenue" in the Finance tab, and product revenue (price × units sold) from the Digital Products tab. You don't need to enter the same money in both places.</p>
+
+  <h3>What does "Needs Shariah review" count?</h3>
+  <p>It adds up Finance entries marked "Needs Review" and Compliance reviews with status "Needs Scholar Review."</p>
+
+  <h3>Does it work on my phone?</h3>
+  <p>Yes. The layout adapts for small screens. The journey board scrolls sideways on narrow phones. All buttons and forms work on mobile.</p>
+
+  <h3>Can I print a clean report?</h3>
+  <p>Click Print / Save PDF on any tab. In the print view, the sidebar, buttons, and toolbars are hidden automatically so you get a clean document.</p>
+
+  <h3>What if I press ◀ by mistake?</h3>
+  <p>No problem — press <span class="bd arr">▶</span> to move them forward again. The history log records every move, so nothing is lost.</p>
+
+  <h3>Can two people share the same CRM data?</h3>
+  <p>Not directly, since data is stored per browser. However, one person can export a backup and the other can import it. For real-time sharing, a server-based CRM would be needed.</p>
+</section>
+
+<div class="footer">
+  Compiled by Professor Zaid Adib Ansari · The Balanced Middle Path Academy, LLC · <b>Creed-to-Commerce™</b><br>
+  Manual version 1.0 · June 2026
+</div>
+
+</main>
+</div>
+</body>
+</html>
